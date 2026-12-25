@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbit home screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFB38F}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: Saira, sans-serif; font-weight: 500; font-size: 17px; overflow: hidden">
+<svg role="img" aria-label="Your balance in the middle, with a planet for each category moving around it. Bigger planets mean you spent more. The outer ring has 31 marks, one for each day, and 23 are lit." viewBox="0 0 390 450" style="position: absolute; left: 0; top: 0; width: 390px; height: 450px" fill="none">
+<path d="{{later}}" stroke="#4D4D4D" stroke-width="2"></path>
+<path d="{{sofar}}" stroke="#FFFFFF" stroke-width="3"></path>
+<circle cx="195" cy="254" r="112" stroke="#3A3A3A"></circle>
+<circle cx="195" cy="254" r="132" stroke="#3A3A3A"></circle>
+<circle cx="195" cy="254" r="150" stroke="#3A3A3A"></circle>
+<circle cx="195" cy="254" r="164" stroke="#3A3A3A"></circle>
+<sc-for list="{{planets}}" as="p" hint-placeholder-count="4">
+<path d="{{p.trail}}" stroke="{{p.color}}" stroke-width="2"></path>
+<circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.color}}"></circle>
+<path d="{{p.shade}}" fill="{{p.dark}}"></path>
+</sc-for>
+</svg>
+<div style="position: absolute; left: 20px; right: 20px; top: 6px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 21px; font-weight: 600">December</h1><a href="#settings" style="font-size: 16px; padding: 12px 0; text-decoration: none">Settings</a></div>
+<div style="position: absolute; left: 95px; width: 200px; top: 212px; text-align: center"><div style="font-size: 45px; line-height: 50px; font-weight: 300; letter-spacing: -0.02em">₱3,680</div><div style="line-height: 24px; color: #C9C9C9">left to spend</div></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 460px; display: flex; justify-content: space-between; color: #C9C9C9"><span>₱9,400 received</span><span>₱5,720 spent</span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 502px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 12px; font-size: 15px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #FF8F66"></span><span style="flex: 1">Food</span><span>₱2,450</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #78B9FF"></span><span style="flex: 1">Transport</span><span>₱1,370</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #E2C2FF"></span><span style="flex: 1">School</span><span>₱1,050</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #C9C9C9"></span><span style="flex: 1">The rest</span><span>₱850</span></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 592px; padding-top: 14px; border-top: 1px solid #3A3A3A; display: flex; justify-content: space-between"><span>Phone bill, 6 Jan</span><span>₱140</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 78px; display: flex; justify-content: center; align-items: center; gap: 20px; font-weight: 600">
+<button style="width: 84px; height: 48px; border: 0; background: transparent; color: #FFFFFF; font-size: 17px">Spent</button>
+<button style="width: 92px; height: 92px; border: 0; border-radius: 50%; background: #FFFFFF; color: #000000; font-size: 20px">Scan</button>
+<button style="width: 84px; height: 48px; border: 0; background: transparent; color: #FFFFFF; font-size: 17px">Received</button>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 14px">
+<a href="#home" aria-current="page" style="display: grid; place-items: center; text-decoration: none; font-weight: 600">Home</a>
+<a href="OrbitOutlook.dc.html" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Outlook</a>
+<a href="#plans" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Plans</a>
+<a href="OrbitHistory.dc.html" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">History</a>
+<a href="#monthly" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Monthly</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const cx = 195, cy = 254;
+const at = (deg, r) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)].map((n) => Number(n.toFixed(1)));
+const spec = [[2450, 112, -48, '#FF8F66', '#A8492A'], [1370, 132, 198, '#78B9FF', '#2F63A0'], [1050, 150, 72, '#E2C2FF', '#8A62AE'], [850, 164, 136, '#C9C9C9', '#6E6E6E']];
+const planets = spec.map(([amount, orbit, deg, color, dark]) => {
+const r = Number((30 * Math.sqrt(amount / 2450)).toFixed(1));
+const [x, y] = at(deg, orbit), [tx, ty] = at(deg - 62, orbit);
+return { x, y, r, color, dark, trail: `M${tx} ${ty}A${orbit} ${orbit} 0 0 1 ${x} ${y}`, shade: `M${x} ${y - r}A${r} ${r} 0 0 1 ${x} ${y + r}A${r * 1.35} ${r * 1.35} 0 0 0 ${x} ${y - r}Z` };
+});
+let sofar = '', later = '';
+for (let i = 0; i < 31; i++) {
+const deg = -90 + (i * 360) / 31, [a, b] = at(deg, 178), [c, d] = at(deg, 188);
+const mark = `M${a} ${b}L${c} ${d}`;
+if (i < 23) sofar += mark; else later += mark;
+}
+return { planets, sofar, later };
+}
+}
+</script>
+</body>
+</html>

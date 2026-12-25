@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outlook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFB38F}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: Saira, sans-serif; font-weight: 500; font-size: 16px; overflow: hidden">
+<div style="position: absolute; left: 20px; right: 20px; top: 6px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 21px; font-weight: 600">Outlook</h1><span style="color: #C9C9C9">23 Dec to 22 Mar</span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 58px"><div style="font-size: 34px; line-height: 40px; font-weight: 300; color: #FF8F66">Below zero on 9 Jan</div><div style="line-height: 24px">Lowest is -₱3,140, after tuition.</div></div>
+<svg role="img" aria-label="Your balance from 23 December to 22 March. It falls to minus 3,140 pesos on 9 January, then rises to 13,220 pesos." viewBox="0 0 390 400" style="position: absolute; left: 0; top: 0; width: 390px; height: 400px" fill="none">
+<path d="M20 310H370" stroke="#8A8A8A" stroke-dasharray="2 6" stroke-width="2"></path>
+<path d="{{under}}" fill="#FF8F66" fill-opacity="0.35"></path>
+<path d="{{line}}" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="8"><circle cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" fill="{{d.color}}" stroke="#000000" stroke-width="2"></circle></sc-for>
+</svg>
+<div style="position: absolute; left: 20px; top: 376px; font-size: 14px; color: #C9C9C9">Dec</div><div style="position: absolute; left: 55px; top: 376px; font-size: 14px; color: #C9C9C9">Jan</div><div style="position: absolute; left: 177px; top: 376px; font-size: 14px; color: #C9C9C9">Feb</div><div style="position: absolute; left: 287px; top: 376px; font-size: 14px; color: #C9C9C9">Mar</div><div style="position: absolute; right: 20px; top: 286px; font-size: 14px; color: #C9C9C9">₱0</div>
+<table style="position: absolute; left: 20px; top: 408px; width: 350px; border-collapse: collapse; font-size: 15px; text-align: right">
+<tr style="height: 28px; color: #C9C9C9"><th scope="col" style="text-align: left; font-weight: 500; padding: 0">Month</th><th scope="col" style="font-weight: 500; padding: 0">Dec</th><th scope="col" style="font-weight: 500; padding: 0">Jan</th><th scope="col" style="font-weight: 500; padding: 0">Feb</th><th scope="col" style="font-weight: 500; padding: 0">Mar</th></tr>
+<tr style="height: 30px; "><th scope="row" style="text-align: left; font-weight: inherit; padding: 0">Opening</th><td style="padding: 0">3,680</td><td style="padding: 0">6,380</td><td style="padding: 0">4,960</td><td style="padding: 0">10,440</td></tr>
+<tr style="height: 30px; "><th scope="row" style="text-align: left; font-weight: inherit; padding: 0">In</th><td style="padding: 0">2,700</td><td style="padding: 0">8,100</td><td style="padding: 0">8,100</td><td style="padding: 0">5,400</td></tr>
+<tr style="height: 30px; "><th scope="row" style="text-align: left; font-weight: inherit; padding: 0">Out</th><td style="padding: 0">0</td><td style="padding: 0">9,520</td><td style="padding: 0">2,620</td><td style="padding: 0">2,620</td></tr>
+<tr style="height: 30px; font-weight: 600; border-top: 1px solid #5A5A5A"><th scope="row" style="text-align: left; font-weight: inherit; padding: 0">Ending</th><td style="padding: 0">6,380</td><td style="padding: 0">4,960</td><td style="padding: 0">10,440</td><td style="padding: 0">13,220</td></tr>
+</table>
+<div style="position: absolute; left: 20px; right: 20px; top: 574px">
+<h2 style="margin: 0; font-size: 17px; line-height: 28px; font-weight: 600">Coming up</h2>
+<div style="display: flex; align-items: center; gap: 12px; height: 34px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #FF9CC0"></span><span style="flex: 1">Rent</span><span style="color: #C9C9C9">4 Jan</span><span style="width: 66px; text-align: right">-2,480</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 34px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #FF9CC0"></span><span style="flex: 1">Phone bill</span><span style="color: #C9C9C9">6 Jan</span><span style="width: 66px; text-align: right">-140</span></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 34px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #E2C2FF"></span><span style="flex: 1">Tuition</span><span style="color: #C9C9C9">9 Jan</span><span style="width: 66px; text-align: right">-6,900</span></div>
+
+<div style="margin-top: 8px; padding-top: 10px; border-top: 1px solid #3A3A3A; display: flex; justify-content: space-between"><span>Not counted: new shoes</span><span style="color: #C9C9C9">No date</span></div>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 14px">
+<a href="Orbit.dc.html" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Home</a>
+<a href="OrbitOutlook.dc.html" aria-current="page" style="display: grid; place-items: center; text-decoration: none; font-weight: 600">Outlook</a>
+<a href="#plans" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Plans</a>
+<a href="OrbitHistory.dc.html" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">History</a>
+<a href="#monthly" style="display: grid; place-items: center; text-decoration: none; color: #A6A6A6">Monthly</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const steps = [[7, 2700, '#FFFFFF'], [12, -2480, '#FF9CC0'], [14, -140, '#FF9CC0'], [17, -6900, '#E2C2FF'], [22, 5400, '#FFFFFF'], [38, 2700, '#FFFFFF'], [43, -2480, '#FF9CC0'], [45, -140, '#FF9CC0'], [53, 5400, '#FFFFFF'], [67, 2700, '#FFFFFF'], [71, -2480, '#FF9CC0'], [73, -140, '#FF9CC0'], [81, 5400, '#FFFFFF']];
+const X = (day) => Number((20 + (day * 350) / 89).toFixed(1)), Y = (pesos) => Number((310 - pesos * 0.01302).toFixed(1));
+let balance = 3680, line = `M20 ${Y(balance)}`;
+const dots = [];
+for (const [day, amount, color] of steps) {
+line += `H${X(day)}`;
+balance += amount;
+line += `V${Y(balance)}`;
+dots.push({ x: X(day), y: Y(balance), color, r: Number((2.5 + Math.sqrt(Math.abs(amount)) / 11).toFixed(1)) });
+}
+return { line: line + 'H370', dots, under: `M${X(17)} 310V${Y(-3140)}H${X(22)}V310Z` };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add an entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFB38F}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #FFFFFF; font-family: Saira, sans-serif; font-weight: 500; font-size: 16px; overflow: hidden">
+<div style="position: absolute; left: 20px; right: 20px; top: 6px; height: 48px; display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 21px; font-weight: 600">I spent</h1><a href="Orbit.dc.html" style="padding: 12px 0">Cancel</a></div>
+<svg aria-hidden="true" viewBox="0 0 390 440" style="position: absolute; left: 0; top: 0; width: 390px; height: 440px" fill="none"><circle cx="195" cy="240" r="138" stroke="#4A4A4A"></circle></svg>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="position: absolute; left: {{c.left}}px; top: {{c.top}}px; width: 80px; border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 14px; line-height: 18px"><span style="width: 48px; height: 48px; border-radius: 50%; background: {{c.color}}; box-shadow: {{c.ring}}"></span><span style="background: #000000; padding: 0 4px; font-weight: {{c.weight}}">{{c.name}}</span></button>
+</sc-for>
+<div style="position: absolute; left: 95px; width: 200px; top: 196px; text-align: center"><label for="amount" style="color: #C9C9C9">Amount</label><input id="amount" inputmode="decimal" value="₱185" style="display: block; width: 200px; height: 58px; box-sizing: border-box; border: 0; background: transparent; padding: 0; text-align: center; font-size: 48px; font-weight: 300"><div style="line-height: 22px; color: {{pickedColor}}">{{pickedName}}</div></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 462px">
+<label style="display: flex; align-items: center; height: 50px; border-bottom: 1px solid #3A3A3A"><span style="width: 96px; color: #C9C9C9">Date</span><input value="Today, 23 Dec 2026" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; padding: 0; font-size: 17px"></label>
+<label style="display: flex; align-items: center; height: 50px; border-bottom: 1px solid #3A3A3A"><span style="width: 96px; color: #C9C9C9">Store</span><input value="" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; padding: 0; font-size: 17px"></label>
+<label style="display: flex; align-items: center; height: 50px; border-bottom: 1px solid #3A3A3A"><span style="width: 96px; color: #C9C9C9">Note</span><input value="" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; padding: 0; font-size: 17px"></label>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><button aria-pressed="true" style="height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #000000">Cash</button><button aria-pressed="false" style="height: 44px; border: 1px solid #8A8A8A; border-radius: 22px; background: transparent">GCash</button><button aria-pressed="false" style="height: 44px; border: 1px solid #8A8A8A; border-radius: 22px; background: transparent">Card</button></div>
+</div>
+<button style="position: absolute; left: 20px; right: 20px; bottom: 28px; width: 350px; height: 58px; border: 0; border-radius: 29px; background: #FFFFFF; color: #000000; font-weight: 600; font-size: 18px">Save</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { picked: 0 };
+renderVals() {
+const all = [['Food', '#FF8F66'], ['Transport', '#78B9FF'], ['Groceries', '#FFC965'], ['School', '#E2C2FF'], ['Bills', '#FF9CC0'], ['Health', '#8EE3C2'], ['Shopping', '#C7E86B'], ['Other', '#C9C9C9']];
+const cats = all.map(([name, color], i) => {
+const a = ((i * 45 - 90) * Math.PI) / 180, on = this.state.picked === i;
+return { name, color, on, weight: on ? 600 : 500, ring: on ? '0 0 0 4px #000000, 0 0 0 6px #FFFFFF' : 'none', left: Math.round(155 + 138 * Math.cos(a)), top: Math.round(216 + 138 * Math.sin(a)), pick: () => this.setState({ picked: i }) };
+});
+return { cats, pickedName: all[this.state.picked][0], pickedColor: all[this.state.picked][1] };
+}
+}
+</script>
+</body>
+</html>

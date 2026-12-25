@@ -1,0 +1,10 @@
+{
+  "appId": "com.jbpantalla.receipttracker",
+  "appName": "Budget Tracker",
+  "webDir": "dist-android",
+  "backgroundColor": "#000000",
+  "loggingBehavior": "none",
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  }
+}
